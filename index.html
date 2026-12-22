@@ -262,7 +262,7 @@
     /* ============== HERO / PORTADA ============== */
     .hero {
       padding-top: var(--nav-h);
-      min-height: min(100svh, 760px);
+      min-height: min(100svh, 840px);
       display: flex;
       align-items: stretch;
       overflow: hidden;
@@ -270,14 +270,14 @@
 
     .hero__inner {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-      align-items: end;
-      gap: clamp(20px, 3.5vw, 48px);
-      min-height: calc(min(100svh, 760px) - var(--nav-h));
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      align-items: stretch;
+      gap: clamp(16px, 2vw, 28px);
+      min-height: calc(min(100svh, 840px) - var(--nav-h));
     }
 
     .hero__copy {
-      padding-block: clamp(36px, 6vh, 68px);
+      padding-block: clamp(28px, 4.5vh, 56px);
       align-self: center;
       z-index: 2;
     }
@@ -388,19 +388,21 @@
 
     .hero__visual {
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: flex-end;
       align-self: stretch;
       position: relative;
-      padding-top: 14px;
+      padding-top: 8px;
+      margin-right: clamp(-72px, -4.5vw, 0px);
     }
 
     .hero__portrait {
-      width: auto;
-      height: min(calc(100svh - var(--nav-h) - 14px), 678px);
-      max-width: 100%;
+      width: 100%;
+      height: auto;
+      max-width: 710px;
+      max-height: clamp(660px, calc(100svh - var(--nav-h) - 8px), 780px);
       object-fit: contain;
-      object-position: bottom center;
+      object-position: bottom right;
       margin-bottom: -1px;
     }
 
@@ -1169,6 +1171,9 @@
 
     /* ============== RESPONSIVE — TABLET & MÓVIL ============== */
     @media (max-width: 1060px) {
+      .hero__visual {
+        margin-right: 0;
+      }
       .idx-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1200,11 +1205,14 @@
         justify-content: center;
         align-self: auto;
         padding-top: 8px;
+        margin-right: 0;
       }
       .hero__portrait {
         width: 100%;
         height: auto;
-        max-width: 420px;
+        max-width: 440px;
+        max-height: none;
+        object-position: bottom center;
       }
 
       .about__grid {
